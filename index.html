@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Bootstrap - Freelancer Clone</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root {
+            --primary-teal: #1abc9c;
+            --secondary-dark: #2c3e50;
+            --footer-dark: #1a252f;
+        }
+
+        /* Enable smooth scrolling when navigating via anchors */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        /* Navbar Customization */
+        .navbar-custom {
+            background-color: var(--secondary-dark);
+            font-weight: 700;
+        }
+        .navbar-custom .nav-link {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link:focus,
+        .navbar-custom .nav-link.active {
+            color: #fff;
+            background-color: var(--primary-teal);
+        }
+
+        /* Header / Hero Section */
+        .hero-header {
+            background-color: var(--primary-teal);
+            color: white;
+            padding: 5rem 0;
+        }
+        .hero-avatar {
+            width: 250px;
+            height: auto;
+        }
+
+        /* Star Dividers */
+        .divider-custom {
+            margin: 1.25rem 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .divider-custom .divider-custom-line {
+            width: 100%;
+            max-width: 7rem;
+            height: 0.25rem;
+            background-color: var(--secondary-dark);
+            border-radius: 1rem;
+        }
+        .divider-custom .divider-custom-line.light {
+            background-color: white;
+        }
+        .divider-custom .divider-custom-icon {
+            font-size: 2rem;
+            padding: 0 1rem;
+        }
+
+        /* Portfolio Cards Matching Image Colors */
+        .portfolio-item {
+            cursor: pointer;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 250px;
+            margin-bottom: 30px;
+            transition: transform 0.2s ease;
+        }
+        .portfolio-item:hover {
+            transform: scale(1.03);
+        }
+        .bg-cabin { background-color: #bc5a64; }
+        .bg-cake { background-color: #2c9faf; }
+        .bg-circus { background-color: #181616; }
+        .bg-game { background-color: #267cb5; }
+        .bg-safe { background-color: #1c3bb5; }
+        .bg-submarine { background-color: #cbbaa8; }
+
+        .portfolio-img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+        }
+
+        /* About Section */
+        .about-section {
+            background-color: var(--primary-teal);
+            color: white;
+            padding: 5rem 0;
+        }
+
+        /* Contact Section Input Fields Styling */
+        .form-control {
+            border: none;
+            border-bottom: 1px solid #dee2e6;
+            border-radius: 0;
+            padding-left: 0;
+            padding-right: 0;
+        }
+        .form-control:focus {
+            box-shadow: none;
+            border-color: var(--primary-teal);
+        }
+        .btn-send {
+            background-color: #198754;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+        }
+        .btn-send:hover {
+            background-color: #146c43;
+            color: white;
+        }
+
+        /* Footer Styles */
+        .footer-top {
+            background-color: var(--secondary-dark);
+            color: white;
+            padding: 5rem 0;
+        }
+        .footer-bottom {
+            background-color: var(--footer-dark);
+            color: white;
+            padding: 1.5rem 0;
+            font-size: 0.9rem;
+        }
+        .btn-social {
+            border: 2px solid white;
+            border-radius: 50%;
+            color: white;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            height: 2.5rem;
+            width: 2.5rem;
+            margin: 0 0.25rem;
+            text-decoration: none;
+        }
+        .btn-social:hover {
+            background-color: white;
+            color: var(--secondary-dark);
+        }
+    </style>
+</head>
+<body id="page-top">
+
+    <nav class="navbar navbar-expand-lg navbar-custom navbar-dark sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand text-uppercase" href="#page-top">Start Bootstrap</a>
+            <button class="navbar-toggler text-uppercase font-weight-bold bg-primary text-white rounded" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                Menu <i class="fas fa-bars ms-1"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav ms-auto text-uppercase">
+                    <li class="nav-item mx-0 mx-lg-1">
+                        <a class="nav-link py-3 px-0 px-lg-3 rounded" href="#page-top">Home</a>
+                    </li>
+                    <li class="nav-item mx-0 mx-lg-1">
+                        <a class="nav-link py-3 px-0 px-lg-3 rounded" href="#portfolio">Portfolio</a>
+                    </li>
+                    <li class="nav-item mx-0 mx-lg-1">
+                        <a class="nav-link py-3 px-0 px-lg-3 rounded" href="#about">About</a>
+                    </li>
+                    <li class="nav-item mx-0 mx-lg-1">
+                        <a class="nav-link py-3 px-0 px-lg-3 rounded" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-header text-center">
+        <div class="container d-flex align-items-center flex-column">
+            <svg class="hero-avatar mb-5" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="45" fill="#2c3e50"/>
+                <circle cx="50" cy="57" r="28" fill="#ffffff"/>
+                <path d="M32,53 Q50,40 68,53 Q68,80 50,80 Q32,80 32,53" fill="#fcd0a1"/>
+                <path d="M35,40 Q50,15 65,40 Q75,30 50,22 Q25,30 35,40" fill="#4a3728"/>
+                <circle cx="43" cy="48" r="2" fill="#333"/>
+                <circle cx="57" cy="48" r="2" fill="#333"/>
+                <path d="M45,62 Q50,67 55,62" stroke="#333" stroke-width="2" fill="none"/>
+            </svg>
+            <h1 class="text-uppercase mb-0 fw-bold display-4">Start Bootstrap</h1>
+            <div class="divider-custom">
+                <div class="divider-custom-line light"></div>
+                <div class="divider-custom-icon text-white"><i class="fas fa-star"></i></div>
+                <div class="divider-custom-line light"></div>
+            </div>
+            <p class="hero-subheading font-weight-light mb-0 fs-4">Graphic Artist - Web Designer - Illustrator</p>
+        </div>
+    </header>
+
+    <section class="py-5" id="portfolio">
+        <div class="container">
+            <h2 class="text-center text-uppercase text-secondary mb-0 fw-bold display-5">Portfolio</h2>
+            <div class="divider-custom">
+                <div class="divider-custom-line"></div>
+                <div class="divider-custom-icon text-secondary"><i class="fas fa-star"></i></div>
+                <div class="divider-custom-line"></div>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-md-6 col-lg-4">
+                    <div class="portfolio-item bg-cabin">
+                        <svg class="portfolio-img" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#145236"/><rect x="35" y="45" width="30" height="25" fill="#8b5a2b"/><polygon points="30,45 50,25 70,45" fill="#5c3a21"/><rect x="47" y="55" width="6" height="15" fill="#3a2212"/></svg>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="portfolio-item bg-cake">
+                        <svg class="portfolio-img" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#e74c3c"/><path d="M30,60 Q50,70 70,60 L70,45 Q50,55 30,45 Z" fill="#d35400"/><circle cx="50" cy="40" r="6" fill="#c0392b"/></svg>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="portfolio-item bg-circus">
+                        <svg class="portfolio-img" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#e0e0e0"/><polygon points="30,65 50,30 70,65" fill="#e74c3c"/><path d="M40,65 L50,45 L60,65 Z" fill="#ffffff"/></svg>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="portfolio-item bg-game">
+                        <svg class="portfolio-img" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#f39c12"/><rect x="32" y="42" width="36" height="16" rx="8" fill="#bdc3c7"/><circle cx="40" cy="50" r="3" fill="#2c3e50"/><circle cx="60" cy="50" r="3" fill="#e74c3c"/></svg>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="portfolio-item bg-safe">
+                        <svg class="portfolio-img" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#f1c40f"/><rect x="33" y="33" width="34" height="34" rx="4" fill="#7f8c8d"/><circle cx="50" cy="50" r="10" fill="#95a5a6"/><circle cx="50" cy="50" r="6" fill="#bdc3c7"/></svg>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="portfolio-item bg-submarine">
+                        <svg class="portfolio-img" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#2c3e50"/><path d="M30,55 C30,45 70,45 70,55 C70,65 30,65 30,55 Z" fill="#f1c40f"/><circle cx="45" cy="55" r="3" fill="#34495e"/><circle cx="55" cy="55" r="3" fill="#34495e"/></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section" id="about">
+        <div class="container">
+            <h2 class="text-center text-uppercase text-white mb-0 fw-bold display-5">About</h2>
+            <div class="divider-custom">
+                <div class="divider-custom-line light"></div>
+                <div class="divider-custom-icon text-white"><i class="fas fa-star"></i></div>
+                <div class="divider-custom-line light"></div>
+            </div>
+            
+            <div class="row justify-content-center fs-5 mb-4">
+                <div class="col-md-4 ms-auto">
+                    <p class="lead">Freelancer is a free bootstrap theme created by Start Bootstrap. The download includes the complete source files including HTML, CSS, and JavaScript.</p>
+                </div>
+                <div class="col-md-4 me-auto">
+                    <p class="lead">You can create your own custom avatar for the masthead, change the icon in the dividers, and add your email address to the contact form.</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a class="btn btn-xl btn-outline-light px-4 py-2" href="#">
+                    <i class="fas fa-download me-2"></i> Free Download!
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" id="contact">
+        <div class="container">
+            <h2 class="text-center text-uppercase text-secondary mb-0 fw-bold display-5">Contact Me</h2>
+            <div class="divider-custom">
+                <div class="divider-custom-line"></div>
+                <div class="divider-custom-icon text-secondary"><i class="fas fa-star"></i></div>
+                <div class="divider-custom-line"></div>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8 col-xl-7">
+                    <form id="contactForm">
+                        <div class="form-floating mb-3">
+                            <input class="form-control" id="name" type="text" placeholder="Full name" required />
+                            <label for="name" class="text-muted">Full name</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input class="form-control" id="email" type="email" placeholder="Email address" required />
+                            <label for="email" class="text-muted">Email address</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input class="form-control" id="phone" type="tel" placeholder="Phone number" required />
+                            <label for="phone" class="text-muted">Phone number</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <textarea class="form-control" id="message" placeholder="Message" style="height: 10rem" required></textarea>
+                            <label for="message" class="text-muted">Message</label>
+                        </div>
+                        <button class="btn btn-send btn-lg rounded" id="submitButton" type="submit">Send</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-top text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <h4 class="text-uppercase mb-4 fw-bold">Location</h4>
+                    <p class="lead mb-0">
+                        2215 John Daniel Drive
+                        <br />
+                        Clark, MO 65243
+                    </p>
+                </div>
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <h4 class="text-uppercase mb-4 fw-bold">Around the Web</h4>
+                    <a class="btn-social" href="#"><i class="fab fa-fw fa-facebook-f"></i></a>
+                    <a class="btn-social" href="#"><i class="fab fa-fw fa-twitter"></i></a>
+                    <a class="btn-social" href="#"><i class="fab fa-fw fa-linkedin-in"></i></a>
+                    <a class="btn-social" href="#"><i class="fab fa-fw fa-dribbble"></i></a>
+                </div>
+                <div class="col-lg-4">
+                    <h4 class="text-uppercase mb-4 fw-bold">About Freelancer</h4>
+                    <p class="lead mb-0">
+                        Freelance is a free to use, MIT licensed Bootstrap theme created by Start Bootstrap.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="footer-bottom text-center">
+        <div class="container">
+            <small>Copyright &copy; Your Website 2026</small>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
